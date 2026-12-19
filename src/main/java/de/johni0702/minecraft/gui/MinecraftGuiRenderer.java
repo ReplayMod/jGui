@@ -60,6 +60,15 @@ import net.minecraft.client.render.Tessellator;
 //$$ import java.util.OptionalInt;
 //#endif
 
+//#if MC>=26.4
+//$$ import com.mojang.renderpearl.api.textures.AddressMode;
+//$$ import com.mojang.renderpearl.api.textures.FilterMode;
+//$$ import com.mojang.renderpearl.api.textures.GpuSampler;
+//$$ import com.mojang.renderpearl.api.textures.GpuTextureView;
+//$$ import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+//$$ import net.minecraft.client.renderer.texture.TextureHandle;
+//#endif
+
 //#if MC>=12102
 //#if MC<12105
 //$$ import net.minecraft.client.gl.ShaderProgramKeys;
@@ -227,6 +236,9 @@ public class MinecraftGuiRenderer implements GuiRenderer {
     //#else
     private int boundTextureGpu;
     //#endif
+    //#if MC>=26.4
+    //$$ private TextureHandle boundTextureHandle;
+    //#endif
 
     @Override
     public void bindTexture(Identifier location) {
@@ -236,12 +248,18 @@ public class MinecraftGuiRenderer implements GuiRenderer {
         //#else
         boundTextureGpu = 0;
         //#endif
+        //#if MC>=26.4
+        //$$ boundTextureHandle = null;
+        //#endif
     }
 
     @Override
     public void bindTexture(AbstractTexture texture) {
         boundTexture = null;
-        //#if MC>=12105
+        //#if MC>=26.4
+        //$$ boundTextureGpu = null;
+        //$$ boundTextureHandle = texture;
+        //#elseif MC>=12105
         //$$ boundTextureGpu = texture.getGlTexture();
         //#else
         boundTextureGpu = texture.getGlId();
@@ -252,6 +270,9 @@ public class MinecraftGuiRenderer implements GuiRenderer {
     //$$ public void bindTexture(GpuTexture texture) {
     //$$     boundTexture = null;
     //$$     boundTextureGpu = texture;
+        //#if MC>=26.4
+        //$$ boundTextureHandle = null;
+        //#endif
     //$$ }
     //#endif
 
@@ -299,10 +320,28 @@ public class MinecraftGuiRenderer implements GuiRenderer {
         //$$     identifier = boundTexture;
         //$$ } else {
         //$$     identifier = Identifier.of("jgui", "__tmp_texture__");
+            //#if MC>=26.4
+            //$$ TextureHandle handle = boundTextureHandle;
+            //$$ if (handle == null) {
+            //$$     // Like 26.3, the view is not closed: GUI drawing is deferred to the end of the frame
+            //$$     GpuTextureView view = RenderSystem.getDevice().createTextureView(boundTextureGpu);
+            //$$     GpuSampler sampler = RenderSystem.getSamplerCache().getSampler(AddressMode.REPEAT, AddressMode.REPEAT, FilterMode.NEAREST, FilterMode.LINEAR, false);
+            //$$     handle = new TextureHandle() {
+            //$$         @Override public GpuTextureView textureView() { return view; }
+            //$$         @Override public GpuSampler sampler() { return sampler; }
+            //$$     };
+            //$$ }
+            //$$ // ExternalTextureProvider never closes the handle it is given, so `release` below leaves it alone
+            //$$ mc.getTextureManager().registerProvider(identifier, new ExternalTextureProvider(handle, (id, path) -> {}));
+            //$$ context.blit(identifier, x1, y1, x2, y2, u1, u2, v1, v2);
+            //$$ mc.getTextureManager().release(identifier);
+            //$$ return;
+            //#else
         //$$     mc.getTextureManager().registerTexture(identifier, new AbstractTexture() {
         //$$         { this.glTextureView = RenderSystem.getDevice().createTextureView(boundTextureGpu); }
         //$$         @Override public void close() {} // ignore later `destroyTexture` call
         //$$     });
+            //#endif
         //$$ }
         //$$
         //$$ context.drawTexturedQuad(identifier, x1, y1, x2, y2, u1, u2, v1, v2);
@@ -576,7 +615,11 @@ public class MinecraftGuiRenderer implements GuiRenderer {
         if (left >= right || top >= bottom) return;
 
         //#if MC>=12106
+        //#if MC>=26.4
+        //$$ context.fill(net.minecraft.client.gui.GuiPipeline.TEXT_HIGHLIGHT, left, top, right, bottom, 0xff0000ff);
+        //#else
         //$$ context.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, left, top, right, bottom, 0xff0000ff);
+        //#endif
         //#else
         color(0, 0, 1);
         //#if MC<11904

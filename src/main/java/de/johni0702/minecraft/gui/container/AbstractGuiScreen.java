@@ -246,13 +246,25 @@ public abstract class AbstractGuiScreen<T extends AbstractGuiScreen<T>> extends 
 
         //#if MC>=12106
         //$$ @Override
+        //#if MC>=26.4
+        //$$ public void extractBackground(GuiGraphicsExtractor drawContext) {
+        //#else
         //$$ public void renderBackground(DrawContext drawContext, int mouseX, int mouseY, float partialTicks) {
+        //#endif
         //$$     switch (background) {
         //$$         case NONE -> {}
+        //#if MC>=26.4
+        //$$         case DEFAULT -> super.extractBackground(drawContext);
+        //#else
         //$$         case DEFAULT -> super.renderBackground(drawContext, mouseX, mouseY, partialTicks);
+        //#endif
         //$$         case TRANSPARENT -> {} // handled in AbstractGuiScreen.draw
         //$$         case DIRT -> {
+        //#if MC>=26.4
+        //$$             super.extractPanorama(drawContext);
+        //#else
         //$$             super.renderPanoramaBackground(drawContext, partialTicks);
+        //#endif
         //$$             super.applyBlur(drawContext);
         //$$             super.renderDarkening(drawContext);
         //$$         }
@@ -262,7 +274,14 @@ public abstract class AbstractGuiScreen<T extends AbstractGuiScreen<T>> extends 
 
         @Override
         //#if MC>=12000
+        //#if MC>=26.4
+        //$$ public void extractRenderState(GuiGraphicsExtractor stack) {
+        //$$     int mouseX = stack.mouseX();
+        //$$     int mouseY = stack.mouseY();
+        //$$     float partialTicks = stack.partialTicks();
+        //#else
         //$$ public void render(DrawContext stack, int mouseX, int mouseY, float partialTicks) {
+        //#endif
         //#elseif MC>=11600
         public void render(MatrixStack stack, int mouseX, int mouseY, float partialTicks) {
         //#else

@@ -40,8 +40,14 @@ public class MouseUtils {
 
     public static Point getMousePos() {
         //#if MC>=11400
+        //#if MC>=26.4
+        //$$ int mouseX = (int) mc.mouseHandler.getScaledXPos(mc.getWindow());
+        //$$ int mouseY = (int) mc.mouseHandler.getScaledYPos(mc.getWindow());
+        //$$ if (true) return new Point(mouseX, mouseY);
+        //#else
         int mouseX = (int) mc.mouse.getX();
         int mouseY = (int) mc.mouse.getY();
+        //#endif
         Window mainWindow = MCVer.newScaledResolution(mc);
         mouseX = (int) Math.round((double) mouseX * mainWindow.getScaledWidth() / mainWindow.getWidth());
         mouseY = (int) Math.round((double) mouseY * mainWindow.getScaledHeight() / mainWindow.getHeight());

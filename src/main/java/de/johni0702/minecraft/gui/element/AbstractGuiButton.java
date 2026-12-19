@@ -131,7 +131,11 @@ public abstract class AbstractGuiButton<T extends AbstractGuiButton<T>> extends 
 
         //#if MC>=12106
         //$$ ReadablePoint offset = renderer.getOpenGlOffset();
+        //#if MC>=26.4
+        //$$ renderer.getContext().blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, BUTTON_TEXTURES[texture], offset.getX(), offset.getY(), size.getWidth(), size.getHeight());
+        //#else
         //$$ renderer.getContext().drawGuiTexture(RenderPipelines.GUI_TEXTURED, BUTTON_TEXTURES[texture], offset.getX(), offset.getY(), size.getWidth(), size.getHeight());
+        //#endif
         //#elseif MC>=12102
         //$$ ReadablePoint offset = renderer.getOpenGlOffset();
         //$$ renderer.getContext().drawGuiTexture(RenderLayer::getGuiTextured, BUTTON_TEXTURES[texture], offset.getX(), offset.getY(), size.getWidth(), size.getHeight());
@@ -191,7 +195,11 @@ public abstract class AbstractGuiButton<T extends AbstractGuiButton<T>> extends 
     public static void playClickSound(MinecraftClient mc, SoundEvent sound) {
     //#endif
         //#if MC>=11400
+        //#if MC>=26.4
+        //$$ mc.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(sound), 1.0F, 0.25F));
+        //#else
         mc.getSoundManager().play(PositionedSoundInstance.master(sound, 1.0F));
+        //#endif
         //#else
         //#if MC>=10904
         //$$ mc.getSoundHandler().playSound(PositionedSoundRecord.getMasterRecord(sound, 1.0F));

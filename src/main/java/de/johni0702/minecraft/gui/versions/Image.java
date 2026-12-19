@@ -129,7 +129,9 @@ public class Image implements AutoCloseable {
     }
 
     public NativeImageBackedTexture toTexture() {
-        //#if MC>=12105
+        //#if MC>=26.4
+        //$$ return net.minecraft.client.renderer.texture.TextureResources.from2dImage(() -> "jgui image", inner);
+        //#elseif MC>=12105
         //$$ return new NativeImageBackedTexture(null, inner);
         //#else
         return new NativeImageBackedTexture(inner);

@@ -234,12 +234,16 @@ public class VanillaGuiScreen extends GuiScreen implements Draggable, KeyHandler
         //#else
         private void onGuiRender(MatrixStack stack, float partialTicks) {
         //#endif
+            //#if MC>=26.4
+            //$$ getSuperMcGui().extractRenderState(stack);
+            //#else
             Point mousePos = MouseUtils.getMousePos();
             getSuperMcGui().render(
                     //#if MC>=11600
                     stack,
                     //#endif
                     mousePos.getX(), mousePos.getY(), partialTicks);
+            //#endif
         }
 
         { on(PreTickCallback.EVENT, this::tickOverlay); }
