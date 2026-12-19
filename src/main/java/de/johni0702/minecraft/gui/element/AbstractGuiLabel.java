@@ -62,7 +62,11 @@ public abstract class AbstractGuiLabel<T extends AbstractGuiLabel<T>> extends Ab
         TextRenderer fontRenderer = MCVer.getFontRenderer();
         //#if MC>=11600
         List<String> lines = fontRenderer.getTextHandler().wrapLines(literalText(text), size.getWidth(), Style.EMPTY).stream()
+                //#if MC>=26.4
+                //$$         .map(it -> it.visitUnbounded(Optional::of)).filter(Optional::isPresent).map(Optional::get)
+                //#else
                 .map(it -> it.visit(Optional::of)).filter(Optional::isPresent).map(Optional::get)
+                //#endif
                 .collect(Collectors.toList());
         //#else
         //$$ @SuppressWarnings("unchecked")

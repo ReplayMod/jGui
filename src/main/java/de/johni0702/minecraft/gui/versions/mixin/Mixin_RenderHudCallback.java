@@ -34,7 +34,11 @@ public class Mixin_RenderHudCallback {
             //#endif
             // FIXME remap bug: should be remapped via extra mappings
             //#if MC >= 26.2
+            //#if MC>=26.4
+            //$$ at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractDemoOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
+            //#else
             //$$ at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractDemoOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V")
+            //#endif
             //#else
             //#if MC>=12109
             //$$ at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/hud/InGameHud;renderDemoTimer(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V")
@@ -47,7 +51,10 @@ public class Mixin_RenderHudCallback {
             //#endif
             //#endif
     )
-    //#if MC>=12100
+    //#if MC>=26.4
+    //$$ private void renderOverlay(net.minecraft.client.gui.GuiGraphicsExtractor stack, CallbackInfo ci) {
+    //$$     float partialTicks = stack.partialTicks();
+    //#elseif MC>=12100
     //$$ private void renderOverlay(DrawContext stack, RenderTickCounter renderTickCounter, CallbackInfo ci) {
     //$$     float partialTicks = renderTickCounter.getTickDelta(true);
     //#elseif MC>=12000

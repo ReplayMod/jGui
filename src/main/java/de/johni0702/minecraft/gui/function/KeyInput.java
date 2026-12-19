@@ -46,7 +46,11 @@ public class KeyInput implements InputWithModifiers {
     //$$     this(mc.keycode(), mc.key(), mc.modifiers());
     //$$ }
     //$$ public net.minecraft.client.input.KeyEvent toMC() {
+    //#if MC>=26.4
+    //$$     return new net.minecraft.client.input.KeyEvent(scancode, key, modifiers, false);
+    //#else
     //$$     return new net.minecraft.client.input.KeyEvent(scancode, key, modifiers);
+    //#endif
     //$$ }
     //#elseif MC >= 1.21.9
     //$$ public KeyInput(net.minecraft.client.input.KeyInput mc) {

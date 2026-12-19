@@ -140,7 +140,11 @@ public abstract class AbstractGuiSlider<T extends AbstractGuiSlider<T>> extends 
 
         // Draw background
         //#if MC>=12106
+        //#if MC>=26.4
+        //$$ renderer.getContext().blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, TEXTURE, offset.getX(), offset.getY(), width, height);
+        //#else
         //$$ renderer.getContext().drawGuiTexture(RenderPipelines.GUI_TEXTURED, TEXTURE, offset.getX(), offset.getY(), width, height);
+        //#endif
         //#elseif MC>=12102
         //$$ renderer.getContext().drawGuiTexture(RenderLayer::getGuiTextured, TEXTURE, offset.getX(), offset.getY(), width, height);
         //$$ renderer.getContext().draw();
@@ -154,7 +158,11 @@ public abstract class AbstractGuiSlider<T extends AbstractGuiSlider<T>> extends 
         // Draw slider
         int sliderX = (width - 8) * value / steps;
         //#if MC>=12106
+        //#if MC>=26.4
+        //$$ renderer.getContext().blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, HANDLE_TEXTURE, offset.getX() + sliderX, offset.getY(), 8, 20);
+        //#else
         //$$ renderer.getContext().drawGuiTexture(RenderPipelines.GUI_TEXTURED, HANDLE_TEXTURE, offset.getX() + sliderX, offset.getY(), 8, 20);
+        //#endif
         //#elseif MC>=12102
         //$$ renderer.getContext().drawGuiTexture(RenderLayer::getGuiTextured, HANDLE_TEXTURE, offset.getX() + sliderX, offset.getY(), 8, 20);
         //$$ renderer.getContext().draw();

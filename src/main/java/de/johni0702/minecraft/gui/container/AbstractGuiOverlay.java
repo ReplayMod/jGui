@@ -446,7 +446,11 @@ public abstract class AbstractGuiOverlay<T extends AbstractGuiOverlay<T>> extend
 
         //#if MC>=12002
         //$$ @Override
+        //#if MC>=26.4
+        //$$ public void extractBackground(GuiGraphicsExtractor context) {
+        //#else
         //$$ public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+        //#endif
         //$$ }
         //#endif
 

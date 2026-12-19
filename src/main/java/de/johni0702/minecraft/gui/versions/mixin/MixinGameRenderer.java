@@ -40,7 +40,11 @@ public class MixinGameRenderer {
     //#endif
 
     //#if MC>=12000
+    //#if MC>=26.4
+    //$$ private static final String RENDER = "Lnet/minecraft/client/gui/screens/Screen;extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V";
+    //#else
     //$$ private static final String RENDER = "Lnet/minecraft/client/gui/screen/Screen;renderWithTooltip(Lnet/minecraft/client/gui/DrawContext;IIF)V";
+    //#endif
     //#elseif MC>=11903
     //$$ private static final String RENDER = "Lnet/minecraft/client/gui/screen/Screen;renderWithTooltip(Lnet/minecraft/client/util/math/MatrixStack;IIF)V";
     //#elseif MC>=11600
